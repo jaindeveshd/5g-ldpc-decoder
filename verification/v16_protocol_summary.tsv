@@ -1,0 +1,10 @@
+Test	Result
+invalid	PASS
+consecutive	PASS
+early	PASS
+missing	PASS
+reset_load	PASS
+reset_decode	PASS
+reset_output	PASS
+busy	PASS
+zero_limit	PASS

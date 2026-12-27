@@ -74,3 +74,38 @@ block19_syndrome_checker/syndrome_test
 # Root generated executable
 /block15_sim
 build/
+
+# Local ASIC implementation data — do not publish foundry files or build checkpoints
+PDK/
+pdk/
+pdks/
+my_dtech/
+local_pdk/
+private/
+checkpoints/
+*.gds
+*.gdsii
+*.oas
+*.odb
+*.def
+*.lef
+*.lib
+*.lib.gz
+*.spef
+*.sdf
+*.drc
+*.lvs
+*_mapped.v
+*_mapped.json
+*.sim
+*.vcd
+.env
+.env.*
+*.pem
+*.key
+# Private archive dumps (curated public verification fixtures are intentionally tracked)
+*.tar
+*.tar.gz
+*.rar
+*.zip
+!verification/vectors/*.zip
