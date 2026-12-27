@@ -4,7 +4,38 @@ A Verilog-based implementation of a **5G New Radio (NR) Low-Density Parity-Check
 
 The project progresses from fundamental arithmetic and decoding datapath modules to an integrated decoder with AXI4-Stream data transfer and AXI4-Lite configuration and status registers.
 
+
+## December 2026 update — RTL optimization and external memory
+
+The original Block 1–21 implementation is preserved in this repository. Development has since advanced to versioned, area-conscious RTL for ASIC implementation, including shared/compressed graph metadata and an external-memory option.
+
+| Archived checkpoint | Verification |
+|---|---:|
+| V15.1 extended RTL regression | 111/111 PASS |
+| V16 external-memory BG/lifting-size sweep | 102/102 PASS |
+| V16 external-memory protocol cases | 9/9 PASS |
+
+- [Versioned RTL snapshots and memory interface](rtl_versions/README.md)
+- [Test commands, archived reports and reference fixtures](verification/README.md)
+- [Architecture evolution and implementation status](docs/implementation-status.md)
+
+The historical results above refer to archived RTL simulations, not newly run tests or a final routed design. Foundry-dependent libraries, physical-design checkpoints, GDS and mapped netlists are deliberately excluded. The public snapshot includes new portable simulation runners and generic synthesis entry points; these need to be exercised in the appropriate local tool environment.
+
+### Quick start
+
+```bash
+bash scripts/run_verified_regression.sh v15_1 smoke
+bash scripts/run_verified_regression.sh v16 smoke
+bash scripts/run_memory_link.sh
+```
+
+Use `full` instead of `smoke` for the 111-case suite. See the verification guide for prerequisites.
+
 ---
+
+## Original Block 1–21 implementation
+
+The following sections describe the original RTL and AXI integration retained in the repository root; they should not be mistaken for the later external-memory physical implementation.
 
 ## 1. Project Overview
 
